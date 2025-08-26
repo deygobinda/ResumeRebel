@@ -28,6 +28,7 @@ const Education = ({ enabledNext }) => {
         resumeInfo && setEducationalList(resumeInfo?.education)
     }, [])
     const handleChange = (event, index) => {
+        enabledNext(false)
         const newEntries = educationalList.slice();
         const { name, value } = event.target;
         newEntries[index][name] = value;
@@ -61,9 +62,11 @@ const Education = ({ enabledNext }) => {
         GlobalApi.UpdateResumeDetail(params.resumeId, data).then(resp => {
             setLoading(false)
             toast('Details updated !')
+            enabledNext(true)
         }, (error) => {
             setLoading(false);
             toast('Server Error, Please try again!')
+            enabledNext(false)
         })
 
     }

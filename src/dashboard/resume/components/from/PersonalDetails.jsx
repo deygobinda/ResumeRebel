@@ -12,11 +12,8 @@ function PersonalDetails({enabledNext}) {
     const params=useParams();
     const {resumeInfo,setResumeInfo}=useContext(ResumeInfoContext)
 
-    const [formData,setFormData]=useState();
+    const [formData,setFormData]=useState({});
     const [loading,setLoading]=useState(false);
-    useEffect(()=>{
-        console.log("---",resumeInfo)
-    },[])
 
     const handleInputChange=(e)=>{
         enabledNext(false)
@@ -39,12 +36,12 @@ function PersonalDetails({enabledNext}) {
             data:formData
         }
         GlobalApi.UpdateResumeDetail(params?.resumeId,data).then(resp=>{
-            console.log(resp);
             enabledNext(true);
             setLoading(false);
             toast("Details updated")
         },(error)=>{
             setLoading(false);
+            enabledNext(false)
         })
         
     }

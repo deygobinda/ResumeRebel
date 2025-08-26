@@ -25,11 +25,8 @@ function Summery({enabledNext}) {
     const GenerateSummeryFromAI=async()=>{
         setLoading(true)
         const PROMPT=prompt.replace('{jobTitle}',resumeInfo?.jobTitle);
-        console.log(PROMPT);
         const result=await AIChatSession.sendMessage(PROMPT);
         const text = await JSON.parse(result.response.text())
-        console.log(text)
-        // Handle both array and object with summaries property
         if (Array.isArray(text)) {
             setAiGenerateSummeryList(text);
         } else if (text.summaries && Array.isArray(text.summaries)) {
@@ -51,12 +48,12 @@ function Summery({enabledNext}) {
             }
         }
         GlobalApi.UpdateResumeDetail(params?.resumeId,data).then(resp=>{
-            console.log(resp);
             enabledNext(true);
             setLoading(false);
             toast("Details updated")
         },(error)=>{
             setLoading(false);
+            enabledNext(false)
         })
     }
     return (

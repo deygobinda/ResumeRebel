@@ -24,20 +24,14 @@ const Projects = ({ enabledNext }) => {
     ])
 
     useEffect(() => {
-        resumeInfo && setProjectList(resumeInfo?.projects || [
-            {
-                projectName: '',
-                technologies: '',
-                projectUrl: '',
-                startDate: '',
-                endDate: '',
-                description: ''
-            }
-        ])
+        if (resumeInfo?.projects && resumeInfo.projects.length > 0) {
+            setProjectList(resumeInfo.projects);
+        }
     }, [])
 
     const handleChange = (event, index) => {
-        const newEntries = projectList.slice();
+        enabledNext(false)
+        const newEntries = [...projectList];
         const { name, value } = event.target;
         newEntries[index][name] = value;
         setProjectList(newEntries);
@@ -71,24 +65,28 @@ const Projects = ({ enabledNext }) => {
         GlobalApi.UpdateResumeDetail(params.resumeId, data).then(resp => {
             setLoading(false)
             toast('Details updated !')
+            enabledNext(true)
         }, (error) => {
             setLoading(false);
+            enabledNext(false)
             toast('Server Error, Please try again!')
         })
     }
 
     useEffect(() => {
-        setResumeInfo({
-            ...resumeInfo,
+        // Update context without causing re-render loops
+        setResumeInfo(prev => ({
+            ...prev,
             projects: projectList
-        })
+        }));
+
         // Enable next if we have at least one project with name
         if (enabledNext) {
             const hasValidProject = projectList.length > 0 &&
                 projectList.some(project => project.projectName?.trim());
             enabledNext(hasValidProject);
         }
-    }, [projectList, enabledNext])
+    }, [projectList]);
 
     return (
         <div className='p-5 shadow-lg rounded-lg border-t-primary border-t-4 mt-10'>
@@ -103,14 +101,14 @@ const Projects = ({ enabledNext }) => {
                                 <label>Project Name</label>
                                 <Input name="projectName"
                                     onChange={(e) => handleChange(e, index)}
-                                    defaultValue={item?.projectName}
+                                    value={item?.projectName || ''}
                                 />
                             </div>
                             <div>
                                 <label>Technologies Used</label>
                                 <Input name="technologies"
                                     onChange={(e) => handleChange(e, index)}
-                                    defaultValue={item?.technologies}
+                                    value={item?.technologies || ''}
                                     placeholder="e.g. React, Node.js, MongoDB"
                                 />
                             </div>
@@ -118,7 +116,7 @@ const Projects = ({ enabledNext }) => {
                                 <label>Project URL (Optional)</label>
                                 <Input name="projectUrl"
                                     onChange={(e) => handleChange(e, index)}
-                                    defaultValue={item?.projectUrl}
+                                    value={item?.projectUrl || ''}
                                     placeholder="https://project-url.com"
                                 />
                             </div>
@@ -126,19 +124,19 @@ const Projects = ({ enabledNext }) => {
                                 <label>Start Date</label>
                                 <Input type="date" name="startDate"
                                     onChange={(e) => handleChange(e, index)}
-                                    defaultValue={item?.startDate} />
+                                    value={item?.startDate || ''} />
                             </div>
                             <div>
                                 <label>End Date</label>
                                 <Input type="date" name="endDate"
                                     onChange={(e) => handleChange(e, index)}
-                                    defaultValue={item?.endDate} />
+                                    value={item?.endDate || ''} />
                             </div>
                             <div className='col-span-2'>
                                 <label>Project Description</label>
                                 <Textarea name="description"
                                     onChange={(e) => handleChange(e, index)}
-                                    defaultValue={item?.description}
+                                    value={item?.description || ''}
                                     placeholder="Describe your project, its features, and your role..."
                                 />
                             </div>

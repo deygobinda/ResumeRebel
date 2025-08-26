@@ -34,7 +34,6 @@ function ViewResume() {
         if (navigator.share) {
             try {
                 await navigator.share(shareData);
-                console.log("Shared successfully!");
             } catch (error) {
                 console.error("Error sharing:", error);
             }

@@ -12,12 +12,11 @@ import { toast } from 'sonner';
 
 const PROMPT = 'position titile: {positionTitle} , Depends on position title give me 5-7 bullet points for my experience in resume (Please do not add experince level and No JSON array) , (give me result in raw standard HTML <ul> list)'
 
-function RichTextEditor({ onRichTextEditorChange, index, defaultValue }) {
+function RichTextEditor({ onRichTextEditorChange, index, defaultValue , enabledNext}) {
   const [value, setValue] = useState(defaultValue || '');
   const { resumeInfo, setResumeInfo } = useContext(ResumeInfoContext)
   const [loading, setLoading] = useState(false);
 
-  // Sync defaultValue changes with local state
   React.useEffect(() => {
     setValue(defaultValue || '');
   }, [defaultValue]);
@@ -29,7 +28,7 @@ function RichTextEditor({ onRichTextEditorChange, index, defaultValue }) {
         return;
       }
       setLoading(true);
-
+      enabledNext(false)
       const prompt = PROMPT.replace('{positionTitle}', resumeInfo.Experience[index].title);
       const result = await AIChatSession.sendMessage(prompt);
 

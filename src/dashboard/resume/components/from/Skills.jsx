@@ -17,6 +17,7 @@ const Skills = ({ enabledNext }) => {
   const skillsList = resumeInfo?.skills || []
 
   const handleChange = (index, name, value) => {
+    enabledNext(false)
     const updated = [...skillsList]
     updated[index][name] = value
     setResumeInfo(prev => ({ ...prev, skills: updated }))
@@ -53,10 +54,12 @@ const Skills = ({ enabledNext }) => {
       .then(() => {
         setLoading(false)
         toast('Details updated !')
+        enabledNext(true)
       })
       .catch(() => {
         setLoading(false)
         toast('Server Error, Try again!')
+        enabledNext(false)
       })
   }
 

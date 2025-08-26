@@ -29,6 +29,7 @@ const Achievements = ({ enabledNext }) => {
     }, [])
 
     const handleChange = (event, index) => {
+        enabledNext(false)
         const newEntries = achievementList.slice();
         const { name, value } = event.target;
         newEntries[index][name] = value;
@@ -59,8 +60,10 @@ const Achievements = ({ enabledNext }) => {
         GlobalApi.UpdateResumeDetail(params.resumeId, data).then(resp => {
             setLoading(false)
             toast('Details updated !')
+            enabledNext(true)
         }, (error) => {
             setLoading(false);
+            enabledNext(false)
             toast('Server Error, Please try again!')
         })
     }

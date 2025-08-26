@@ -25,9 +25,10 @@ function Experience({ enabledNext }) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        resumeInfo?.Experience.length > 0 && setExperinceList(resumeInfo?.Experience)
-
-    }, [])
+        if (resumeInfo?.Experience && resumeInfo.Experience.length > 0) {
+            setExperinceList(resumeInfo.Experience);
+        }
+    }, [resumeInfo])
 
     const handleChange = (index, event) => {
         enabledNext(false)
@@ -55,9 +56,9 @@ function Experience({ enabledNext }) {
     }
 
     const handleRichTextEditor = (value, name, index) => {
+        enabledNext(false)
         const newEntries = experinceList.slice();
         newEntries[index][name] = value;
-
         setExperinceList(newEntries);
     }
 
@@ -86,6 +87,7 @@ function Experience({ enabledNext }) {
             toast('Details updated !')
         }, (error) => {
             setLoading(false);
+            enabledNext(false)
         })
 
     }
@@ -102,26 +104,26 @@ function Experience({ enabledNext }) {
                                     <label className='text-xs'>Position Title</label>
                                     <Input name="title"
                                         onChange={(event) => handleChange(index, event)}
-                                        defaultValue={item?.title}
+                                        value={item?.title || ''}
                                     />
                                 </div>
                                 <div>
                                     <label className='text-xs'>Company Name</label>
                                     <Input name="companyName"
                                         onChange={(event) => handleChange(index, event)}
-                                        defaultValue={item?.companyName} />
+                                        value={item?.companyName || ''} />
                                 </div>
                                 <div>
                                     <label className='text-xs'>City</label>
                                     <Input name="city"
                                         onChange={(event) => handleChange(index, event)}
-                                        defaultValue={item?.city} />
+                                        value={item?.city || ''} />
                                 </div>
                                 <div>
                                     <label className='text-xs'>State</label>
                                     <Input name="state"
                                         onChange={(event) => handleChange(index, event)}
-                                        defaultValue={item?.state}
+                                        value={item?.state || ''}
                                     />
                                 </div>
                                 <div>
@@ -129,13 +131,13 @@ function Experience({ enabledNext }) {
                                     <Input type="date"
                                         name="startDate"
                                         onChange={(event) => handleChange(index, event)}
-                                        defaultValue={item?.startDate} />
+                                        value={item?.startDate || ''} />
                                 </div>
                                 <div>
                                     <label className='text-xs'>End Date</label>
                                     <Input type="date" name="endDate"
                                         onChange={(event) => handleChange(index, event)}
-                                        defaultValue={item?.endDate}
+                                        value={item?.endDate || ''}
                                     />
                                 </div>
                                 <div className='col-span-2'>
@@ -143,7 +145,8 @@ function Experience({ enabledNext }) {
                                     <RichTextEditor
                                         index={index}
                                         defaultValue={item?.workSummery}
-                                        onRichTextEditorChange={(value) => handleRichTextEditor(value, 'workSummery', index)} />
+                                        onRichTextEditorChange={(value) => handleRichTextEditor(value, 'workSummery', index)}
+                                        enabledNext={(v) => enabledNext(v)} />
                                 </div>
                             </div>
                         </div>
