@@ -6,7 +6,7 @@ import { UserButton, useUser } from '@clerk/clerk-react'
 const Header = () => {
     const { user, isSignedIn } = useUser()
     return (
-        <div className='p-3 px-5 flex justify-between shadow-md'>
+        <div className='p-3 px-5 flex justify-between shadow-md shadow-gray-300'>
             <Link to={'/'}><img src="/logo.svg" alt="logo" width={200} height={200} /></Link>
             {isSignedIn ?
                 <div className='flex items-center gap-2'>
@@ -16,7 +16,7 @@ const Header = () => {
                     
                     <UserButton />
                 </div> :
-                <Link to={'auth/sign-in'}>
+                <Link to={'/auth/sign-in'}>
                     <Button>
                         Get Started
                     </Button>

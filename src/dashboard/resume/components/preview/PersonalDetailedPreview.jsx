@@ -20,9 +20,9 @@ function PersonalDetailedPreview({ resumInfo }) {
                     color: resumInfo?.themeColor
                 }}>{resumInfo?.email}</h2>
             </div>
-            <hr  className='border-[1.5px] my-2' style={{
-                borderColor : resumInfo?.themeColor
-            }}/>
+            <hr className='border-[1.5px] my-2' style={{
+                borderColor: resumInfo?.themeColor
+            }} />
         </div>
 
     )

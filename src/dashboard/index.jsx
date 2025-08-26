@@ -24,7 +24,7 @@ return (
     <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 mt-10 gap-5'>
       <AddResume />
       {resumeList.sort((a,b) => b.id - a.id).map((resume , index) => {
-        return <ResumeCardItem  resume={resume} key={index}/>
+        return <ResumeCardItem  resume={resume} refreshData={GetResumeList} key={index}/>
       })}
     </div>
   </div>

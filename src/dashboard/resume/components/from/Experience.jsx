@@ -8,22 +8,32 @@ import GlobalApi from '../../../../../services/GlobalApi'
 import { toast } from 'sonner'
 import { LoaderCircle } from 'lucide-react'
 
-function Experience() {
+const formField = {
+    title: '',
+    companyName: '',
+    city: '',
+    state: '',
+    startDate: '',
+    endDate: '',
+    workSummery: '',
+
+}
+function Experience({ enabledNext }) {
     const [experinceList, setExperinceList] = useState([]);
     const { resumeInfo, setResumeInfo } = useContext(ResumeInfoContext);
     const params = useParams();
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        resumeInfo?.experience.length > 0 && setExperinceList(resumeInfo?.experience)
+        resumeInfo?.Experience.length > 0 && setExperinceList(resumeInfo?.Experience)
 
     }, [])
 
     const handleChange = (index, event) => {
+        enabledNext(false)
         const newEntries = experinceList.slice();
         const { name, value } = event.target;
         newEntries[index][name] = value;
-        console.log(newEntries)
         setExperinceList(newEntries);
     }
 
@@ -44,9 +54,9 @@ function Experience() {
         setExperinceList(experinceList => experinceList.slice(0, -1))
     }
 
-    const handleRichTextEditor = (e, name, index) => {
+    const handleRichTextEditor = (value, name, index) => {
         const newEntries = experinceList.slice();
-        newEntries[index][name] = e.target.value;
+        newEntries[index][name] = value;
 
         setExperinceList(newEntries);
     }
@@ -54,7 +64,7 @@ function Experience() {
     useEffect(() => {
         setResumeInfo({
             ...resumeInfo,
-            experience: experinceList
+            Experience: experinceList
         });
 
     }, [experinceList]);
@@ -68,18 +78,12 @@ function Experience() {
             }
         }
 
-        console.log(experinceList)
 
-        GlobalApi.updateResumeDetail(params?.resumeId, data).then(res => {
-            console.log(res);
+
+        GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(res => {
             setLoading(false);
-            toast("Details Updated", {
-                style: {
-                    '--normal-bg': 'var(--background)',
-                    '--normal-text': 'light-dark(var(--color-purple-600), var(--color-purple-400))',
-                    '--normal-border': 'light-dark(var(--color-purple-600), var(--color-purple-400))'
-                }
-            })
+            enabledNext(true)
+            toast('Details updated !')
         }, (error) => {
             setLoading(false);
         })
@@ -139,7 +143,7 @@ function Experience() {
                                     <RichTextEditor
                                         index={index}
                                         defaultValue={item?.workSummery}
-                                        onRichTextEditorChange={(event) => handleRichTextEditor(event, 'workSummery', index)} />
+                                        onRichTextEditorChange={(value) => handleRichTextEditor(value, 'workSummery', index)} />
                                 </div>
                             </div>
                         </div>

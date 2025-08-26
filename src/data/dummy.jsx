@@ -82,5 +82,37 @@ export default {
             name: 'React Native',
             rating: 100,
         }
+    ],
+    projects: [
+        {
+            id: 1,
+            projectName: 'E-Commerce Platform',
+            technologies: 'React, Node.js, MongoDB, Express',
+            projectUrl: 'https://github.com/example/ecommerce',
+            startDate: 'Jan 2023',
+            endDate: 'Jun 2023',
+            description: 'Developed a full-stack e-commerce platform with user authentication, product catalog, shopping cart, and payment integration. Implemented responsive design and optimized for performance.'
+        },
+        {
+            id: 2,
+            projectName: 'Task Management App',
+            technologies: 'React Native, Firebase, Redux',
+            projectUrl: 'https://github.com/example/taskapp',
+            startDate: 'Aug 2022',
+            endDate: 'Dec 2022',
+            description: 'Built a cross-platform mobile application for task management with real-time synchronization, push notifications, and collaborative features.'
+        }
+    ],
+    achievements: [
+        {
+            id: 1,
+            title: 'Employee of the Month',
+            description: 'Recognized for outstanding performance in delivering high-quality software solutions and mentoring junior developers.'
+        },
+        {
+            id: 2,
+            title: 'Best Innovation Award',
+            description: 'Awarded for developing an innovative solution that improved application performance by 40% and reduced server costs.'
+        }
     ]
 }

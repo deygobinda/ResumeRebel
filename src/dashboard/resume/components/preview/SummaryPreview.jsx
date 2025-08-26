@@ -1,6 +1,6 @@
 import React from 'react'
 
-function SummaryPreview({resumeInfo}) {
+function SummaryPreview({ resumeInfo }) {
   return (
     <div className='text-xs'>
       <p>{resumeInfo?.summery}</p>
