@@ -16,8 +16,8 @@ const EducationalPreview = ({ resumeInfo }) => {
                         style={{
                             color: resumeInfo?.themeColor
                         }}>{education?.universityName}</h2>
-                    <h2 className='flex  justify-between'>{education?.degree} in {education?.major}
-                        <span>{education?.startDate} - {education.endDate}</span>
+                    <h2 className='flex justify-between text-xs'>{education?.degree} in {education?.major}
+                        <span>{education?.startDate} to {education.endDate}</span>
                     </h2>
                     <p className='text-xs my-2'>{education?.description}</p>
 

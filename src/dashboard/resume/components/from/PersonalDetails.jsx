@@ -2,12 +2,12 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ResumeInfoContext } from '@/context/ResumeInfoContext'
 import { LoaderCircle } from 'lucide-react';
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { useParams } from 'react-router-dom';
 import GlobalApi from '../../../../../services/GlobalApi';
 import { toast } from 'sonner';
 
-function PersonalDetails({enabledNext}) {
+function PersonalDetails() {
 
     const params=useParams();
     const {resumeInfo,setResumeInfo}=useContext(ResumeInfoContext)
@@ -16,7 +16,7 @@ function PersonalDetails({enabledNext}) {
     const [loading,setLoading]=useState(false);
 
     const handleInputChange=(e)=>{
-        enabledNext(false)
+        
         const {name,value}=e.target;
 
         setFormData({
@@ -36,12 +36,11 @@ function PersonalDetails({enabledNext}) {
             data:formData
         }
         GlobalApi.UpdateResumeDetail(params?.resumeId,data).then(resp=>{
-            enabledNext(true);
+           
             setLoading(false);
             toast("Details updated")
         },(error)=>{
             setLoading(false);
-            enabledNext(false)
         })
         
     }

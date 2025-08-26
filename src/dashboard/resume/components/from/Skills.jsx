@@ -9,7 +9,7 @@ import GlobalApi from '../../../../../services/GlobalApi'
 import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 
-const Skills = ({ enabledNext }) => {
+const Skills = () => {
   const { resumeId } = useParams()
   const { resumeInfo, setResumeInfo } = useContext(ResumeInfoContext)
   const [loading, setLoading] = useState(false)
@@ -17,20 +17,12 @@ const Skills = ({ enabledNext }) => {
   const skillsList = resumeInfo?.skills || []
 
   const handleChange = (index, name, value) => {
-    enabledNext(false)
     const updated = [...skillsList]
     updated[index][name] = value
     setResumeInfo(prev => ({ ...prev, skills: updated }))
   }
 
-  // Effect to handle enabledNext
-  React.useEffect(() => {
-    if (enabledNext) {
-      const hasValidSkills = skillsList.length > 0 &&
-        skillsList.some(skill => skill.name?.trim());
-      enabledNext(hasValidSkills);
-    }
-  }, [skillsList, enabledNext])
+  
 
   const AddNewSkills = () => {
     const updated = [...skillsList, { name: '', rating: 0 }]
@@ -54,12 +46,10 @@ const Skills = ({ enabledNext }) => {
       .then(() => {
         setLoading(false)
         toast('Details updated !')
-        enabledNext(true)
       })
       .catch(() => {
         setLoading(false)
         toast('Server Error, Try again!')
-        enabledNext(false)
       })
   }
 

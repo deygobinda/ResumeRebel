@@ -18,7 +18,7 @@ const formField = {
     workSummery: '',
 
 }
-function Experience({ enabledNext }) {
+function Experience() {
     const [experinceList, setExperinceList] = useState([]);
     const { resumeInfo, setResumeInfo } = useContext(ResumeInfoContext);
     const params = useParams();
@@ -31,7 +31,6 @@ function Experience({ enabledNext }) {
     }, [resumeInfo])
 
     const handleChange = (index, event) => {
-        enabledNext(false)
         const newEntries = experinceList.slice();
         const { name, value } = event.target;
         newEntries[index][name] = value;
@@ -56,7 +55,7 @@ function Experience({ enabledNext }) {
     }
 
     const handleRichTextEditor = (value, name, index) => {
-        enabledNext(false)
+
         const newEntries = experinceList.slice();
         newEntries[index][name] = value;
         setExperinceList(newEntries);
@@ -83,11 +82,11 @@ function Experience({ enabledNext }) {
 
         GlobalApi.UpdateResumeDetail(params?.resumeId, data).then(res => {
             setLoading(false);
-            enabledNext(true)
+
             toast('Details updated !')
         }, (error) => {
             setLoading(false);
-            enabledNext(false)
+
         })
 
     }
@@ -146,7 +145,7 @@ function Experience({ enabledNext }) {
                                         index={index}
                                         defaultValue={item?.workSummery}
                                         onRichTextEditorChange={(value) => handleRichTextEditor(value, 'workSummery', index)}
-                                        enabledNext={(v) => enabledNext(v)} />
+                                    />
                                 </div>
                             </div>
                         </div>

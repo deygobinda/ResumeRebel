@@ -8,7 +8,7 @@ import { useParams } from 'react-router-dom'
 import GlobalApi from '../../../../../services/GlobalApi'
 import { toast } from 'sonner'
 
-const Projects = ({ enabledNext }) => {
+const Projects = () => {
     const [loading, setLoading] = useState(false);
     const { resumeInfo, setResumeInfo } = useContext(ResumeInfoContext);
     const params = useParams();
@@ -30,7 +30,7 @@ const Projects = ({ enabledNext }) => {
     }, [])
 
     const handleChange = (event, index) => {
-        enabledNext(false)
+
         const newEntries = [...projectList];
         const { name, value } = event.target;
         newEntries[index][name] = value;
@@ -61,31 +61,24 @@ const Projects = ({ enabledNext }) => {
                 projects: projectList.map(({ id, ...rest }) => rest)
             }
         }
-
+        console.log(data)
         GlobalApi.UpdateResumeDetail(params.resumeId, data).then(resp => {
+            
             setLoading(false)
             toast('Details updated !')
-            enabledNext(true)
+
         }, (error) => {
             setLoading(false);
-            enabledNext(false)
+
             toast('Server Error, Please try again!')
         })
     }
 
     useEffect(() => {
-        // Update context without causing re-render loops
         setResumeInfo(prev => ({
             ...prev,
             projects: projectList
         }));
-
-        // Enable next if we have at least one project with name
-        if (enabledNext) {
-            const hasValidProject = projectList.length > 0 &&
-                projectList.some(project => project.projectName?.trim());
-            enabledNext(hasValidProject);
-        }
     }, [projectList]);
 
     return (

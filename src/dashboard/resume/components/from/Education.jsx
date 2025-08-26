@@ -28,7 +28,6 @@ const Education = ({ enabledNext }) => {
         resumeInfo && setEducationalList(resumeInfo?.education)
     }, [])
     const handleChange = (event, index) => {
-        enabledNext(false)
         const newEntries = educationalList.slice();
         const { name, value } = event.target;
         newEntries[index][name] = value;
@@ -62,11 +61,9 @@ const Education = ({ enabledNext }) => {
         GlobalApi.UpdateResumeDetail(params.resumeId, data).then(resp => {
             setLoading(false)
             toast('Details updated !')
-            enabledNext(true)
         }, (error) => {
             setLoading(false);
             toast('Server Error, Please try again!')
-            enabledNext(false)
         })
 
     }
@@ -76,13 +73,8 @@ const Education = ({ enabledNext }) => {
             ...resumeInfo,
             education: educationalList
         })
-        // Enable next if we have at least one education entry with university and degree
-        if (enabledNext) {
-            const hasValidEducation = educationalList.length > 0 &&
-                educationalList.some(edu => edu.universityName?.trim() && edu.degree?.trim());
-            enabledNext(hasValidEducation);
-        }
-    }, [educationalList, enabledNext])
+        
+    }, [educationalList])
     return (
         <div className='p-5 shadow-lg rounded-lg border-t-primary border-t-4 mt-10'>
             <h2 className='font-bold text-lg'>Education</h2>

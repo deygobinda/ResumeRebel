@@ -20,6 +20,7 @@ const Achievements = ({ enabledNext }) => {
     ])
 
     useEffect(() => {
+        enabledNext(false)
         resumeInfo && setAchievementList(resumeInfo?.achievements || [
             {
                 title: '',

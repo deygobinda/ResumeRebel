@@ -11,10 +11,18 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
   const genAI = new GoogleGenerativeAI(apiKey);
   
   const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
   });
   
   const generationConfig = {
+    temperature: 1,
+    topP: 0.95,
+    topK: 64,
+    maxOutputTokens: 8192,
+    responseMimeType: "text/plain",
+  };
+
+  const jsonGenerationConfig = {
     temperature: 1,
     topP: 0.95,
     topK: 64,
@@ -27,6 +35,12 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
       generationConfig,
    // safetySettings: Adjust safety settings
    // See https://ai.google.dev/gemini-api/docs/safety-settings
+      history: [
+      ],
+    });
+
+   export const AIJSONSession = model.startChat({
+      generationConfig: jsonGenerationConfig,
       history: [
       ],
     });

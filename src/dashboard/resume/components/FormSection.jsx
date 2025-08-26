@@ -61,7 +61,7 @@ function FormSection() {
 
       {/* Experience  */}
 
-      {/* Educational Detail  */}
+      {/* Educational Details  */}
 
       {/* Skills  */}
 

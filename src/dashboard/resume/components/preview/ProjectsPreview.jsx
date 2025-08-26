@@ -29,7 +29,7 @@ const ProjectsPreview = ({ resumeInfo }) => {
                     </div>
                     <h2 className='flex justify-between text-xs'>
                         <span>{project?.technologies}</span>
-                        <span>{project?.startDate} - {project?.endDate}</span>
+                        <span>{project?.startDate} to {project?.endDate}</span>
                     </h2>
 
                     <p className='text-xs my-2'>{project?.description}</p>
