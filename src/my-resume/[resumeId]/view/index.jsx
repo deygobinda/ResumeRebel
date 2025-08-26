@@ -25,11 +25,16 @@ function ViewResume() {
     };
 
     const HandleShare = async () => {
+        // Get base URL and ensure it doesn't have trailing slash
+        const baseUrl = import.meta.env.VITE_BASE_URL?.replace(/\/$/, '') || window.location.origin;
+
         const shareData = {
             title: `${resumeInfo?.firstName} ${resumeInfo?.lastName} resume`,
             text: "Hello Everyone, This is my resume. Please open the link to view it.",
-            url: `${import.meta.env.VITE_BASE_URL}/my-resume/${resumeId}/view`,
+            url: `${baseUrl}/my-resume/${resumeId}/view`,
         };
+
+        console.log('Sharing URL:', shareData.url);
 
         if (navigator.share) {
             try {
