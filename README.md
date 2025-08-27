@@ -25,8 +25,6 @@ VITE_STRIPE_API_KEY=your_strapi_api_token_here
 # Google Gemini AI API
 VITE_GEMINI_API_KEY=your_gemini_api_key_here
 
-# Base URL for sharing resumes (optional - defaults to current domain)
-# For production: VITE_BASE_URL=https://resumate.deydev.fun
 # For development: VITE_BASE_URL=http://localhost:5173
 VITE_BASE_URL=http://localhost:5173
 ```

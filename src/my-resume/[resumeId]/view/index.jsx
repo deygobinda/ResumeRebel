@@ -25,16 +25,19 @@ function ViewResume() {
     };
 
     const HandleShare = async () => {
-        // Get base URL and ensure it doesn't have trailing slash
-        const baseUrl = import.meta.env.VITE_BASE_URL?.replace(/\/$/, '') || window.location.origin;
+
+        const baseUrl =
+            import.meta.env.VITE_BASE_URL?.replace(/\/$/, '') || window.location.origin;
+
+        const url = new URL(`/my-resume/${resumeId}/view`, baseUrl).toString();
 
         const shareData = {
             title: `${resumeInfo?.firstName} ${resumeInfo?.lastName} resume`,
             text: "Hello Everyone, This is my resume. Please open the link to view it.",
-            url: `${baseUrl}/my-resume/${resumeId}/view`,
+            url,
         };
 
-        console.log('Sharing URL:', shareData.url);
+        console.log("Sharing URL:", shareData.url);
 
         if (navigator.share) {
             try {
@@ -46,6 +49,7 @@ function ViewResume() {
             alert("Sharing not supported in this browser.");
         }
     };
+
 
     return (
         <ResumeInfoContext.Provider value={{ resumeInfo, setResumeInfo }}>
