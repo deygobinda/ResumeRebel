@@ -25,30 +25,35 @@ function ViewResume() {
     };
 
     const HandleShare = async () => {
+    let baseUrl = import.meta.env.VITE_BASE_URL;
+    try {
+        new URL(baseUrl);
+    } catch (e) {
+        baseUrl = window.location.origin;
+    }
 
-        const baseUrl =
-            import.meta.env.VITE_BASE_URL?.replace(/\/$/, '') || window.location.origin;
+    const url = `${baseUrl.replace(/\/$/, '')}/my-resume/${resumeId}/view`;
 
-        const url = new URL(`/my-resume/${resumeId}/view`, baseUrl).toString();
-
-        const shareData = {
-            title: `${resumeInfo?.firstName} ${resumeInfo?.lastName} resume`,
-            text: "Hello Everyone, This is my resume. Please open the link to view it.",
-            url,
-        };
-
-        console.log("Sharing URL:", shareData.url);
-
-        if (navigator.share) {
-            try {
-                await navigator.share(shareData);
-            } catch (error) {
-                console.error("Error sharing:", error);
-            }
-        } else {
-            alert("Sharing not supported in this browser.");
-        }
+    const shareData = {
+        title: `${resumeInfo?.firstName} ${resumeInfo?.lastName} resume`,
+        text: "Hello Everyone, This is my resume. Please open the link to view it.",
+        url,
     };
+
+    console.log("Sharing URL:", shareData.url);
+
+    if (navigator.share) {
+        try {
+            await navigator.share(shareData);
+        } catch (error) {
+            console.error("Error sharing:", error);
+        }
+    } else {
+        navigator.clipboard.writeText(shareData.url);
+        alert("Link copied to clipboard!");
+    }
+};
+
 
 
     return (
